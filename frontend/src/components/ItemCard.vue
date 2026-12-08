@@ -5,8 +5,8 @@ defineProps<{ item: Item }>()
 const emit = defineEmits<{ delete: [id: number]; assign: [item: Item] }>()
 </script>
 <template>
-  <div class="group flex items-start gap-3 border-b border-line/70 py-3 last:border-0">
-    <div class="mt-0.5 rounded-md bg-zinc-800 p-1.5 text-zinc-400">
+  <div class="group flex min-w-0 items-start gap-2.5 border-b border-line/70 py-3 last:border-0 sm:gap-3">
+    <div class="mt-0.5 shrink-0 rounded-md bg-zinc-800 p-1.5 text-zinc-400">
       <Lightbulb v-if="item.kind === 'idea'" :size="15" />
       <Gift v-else :size="15" />
     </div>
@@ -17,9 +17,9 @@ const emit = defineEmits<{ delete: [id: number]; assign: [item: Item] }>()
         Caduca {{ new Date(item.expiration_date).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) }}
       </p>
     </div>
-    <div class="flex gap-1 opacity-0 transition group-hover:opacity-100">
-      <button v-if="item.kind !== 'idea'" class="rounded p-1.5 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200" title="Asignar a fecha" @click="emit('assign', item)"><CalendarClock :size="15" /></button>
-      <button class="rounded p-1.5 text-zinc-500 hover:bg-red-500/10 hover:text-red-300" title="Eliminar" @click="emit('delete', item.id)"><Trash2 :size="15" /></button>
+    <div class="flex shrink-0 gap-0.5 opacity-100 transition sm:gap-1 sm:opacity-0 sm:group-hover:opacity-100">
+      <button v-if="item.kind !== 'idea'" class="rounded p-2 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200 sm:p-1.5" title="Asignar a fecha" @click="emit('assign', item)"><CalendarClock :size="15" /></button>
+      <button class="rounded p-2 text-zinc-500 hover:bg-red-500/10 hover:text-red-300 sm:p-1.5" title="Eliminar" @click="emit('delete', item.id)"><Trash2 :size="15" /></button>
     </div>
   </div>
 </template>
