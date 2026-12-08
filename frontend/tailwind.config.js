@@ -3,7 +3,7 @@ export default {
   content: ['./index.html', './src/**/*.{vue,ts}'],
   theme: {
     extend: {
-      colors: { ink: '#09090B', panel: '#121215', line: '#27272A', emerald: '#10B981', slate: '#64748B', amber: '#F59E0B' },
+      colors: { ink: '#0D0D0E', panel: '#141416', line: '#2A211C', brand: '#E85D1A', 'brand-soft': '#F59E42' },
       fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
     },
   },

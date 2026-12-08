@@ -13,7 +13,7 @@ const emit = defineEmits<{ delete: [id: number]; assign: [item: Item] }>()
     <div class="min-w-0 flex-1">
       <p class="truncate text-sm font-medium text-zinc-200">{{ item.title }}</p>
       <p v-if="item.description" class="mt-1 truncate text-xs text-zinc-500">{{ item.description }}</p>
-      <p v-if="item.expiration_date" class="mt-1 text-xs" :class="new Date(item.expiration_date) < new Date(Date.now() + 45*86400000) ? 'text-amber' : 'text-zinc-500'">
+      <p v-if="item.expiration_date" class="mt-1 text-xs" :class="new Date(item.expiration_date) < new Date(Date.now() + 45*86400000) ? 'text-brand-soft' : 'text-zinc-500'">
         Caduca {{ new Date(item.expiration_date).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) }}
       </p>
     </div>
