@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <img src="docs/assets/logo.svg" width="96" alt="Munnin logo" />
+    <img src="docs/assets/logo.jpeg" width="160" alt="Munnin raven logo" />
   </picture>
 </p>
 

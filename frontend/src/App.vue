@@ -4,7 +4,6 @@ import { CalendarDays, Inbox, Plus, Send, Sparkles, X } from 'lucide-vue-next'
 import { api, type Item, type ItemType, type Dashboard } from './lib/api'
 import ItemCard from './components/ItemCard.vue'
 import RadarCard from './components/RadarCard.vue'
-import RavenMark from './components/RavenMark.vue'
 
 const data = ref<Dashboard | null>(null)
 const loading = ref(true)
@@ -27,7 +26,7 @@ const upcoming = computed(() => radar.value.slice(0, 6))
   <div class="min-h-screen">
     <header class="sticky top-0 z-10 border-b border-line/80 bg-ink/90 backdrop-blur">
       <div class="mx-auto flex h-16 max-w-[1500px] items-center justify-between px-6">
-        <div class="flex items-center gap-3"><div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald/10 text-emerald"><RavenMark :size="21" /></div><div><h1 class="text-sm font-semibold tracking-tight text-zinc-100">Munnin</h1><p class="text-[11px] text-zinc-600">Tu radar personal</p></div></div>
+        <div class="flex items-center gap-3"><div class="h-9 w-9 overflow-hidden rounded-lg border border-orange-500/30 bg-zinc-900"><img src="/munnin-logo.jpeg" alt="" class="h-full w-full object-cover" /></div><div><h1 class="text-sm font-semibold tracking-tight text-zinc-100">Munnin</h1><p class="text-[11px] text-zinc-600">Tu radar personal</p></div></div>
         <div class="flex items-center gap-2"><button class="btn hidden sm:inline-flex" @click="testTelegram"><Send :size="15" /> Probar Telegram</button><button class="btn btn-primary" @click="showModal = true"><Plus :size="16" /> Nuevo</button></div>
       </div>
     </header>
