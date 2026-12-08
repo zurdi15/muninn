@@ -1,0 +1,25 @@
+<script setup lang="ts">
+import { CalendarClock, Gift, Lightbulb, Trash2 } from 'lucide-vue-next'
+import type { Item } from '../lib/api'
+defineProps<{ item: Item }>()
+const emit = defineEmits<{ delete: [id: number]; assign: [item: Item] }>()
+</script>
+<template>
+  <div class="group flex items-start gap-3 border-b border-line/70 py-3 last:border-0">
+    <div class="mt-0.5 rounded-md bg-zinc-800 p-1.5 text-zinc-400">
+      <Lightbulb v-if="item.kind === 'idea'" :size="15" />
+      <Gift v-else :size="15" />
+    </div>
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-sm font-medium text-zinc-200">{{ item.title }}</p>
+      <p v-if="item.description" class="mt-1 truncate text-xs text-zinc-500">{{ item.description }}</p>
+      <p v-if="item.expiration_date" class="mt-1 text-xs" :class="new Date(item.expiration_date) < new Date(Date.now() + 45*86400000) ? 'text-amber' : 'text-zinc-500'">
+        Caduca {{ new Date(item.expiration_date).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) }}
+      </p>
+    </div>
+    <div class="flex gap-1 opacity-0 transition group-hover:opacity-100">
+      <button v-if="item.kind !== 'idea'" class="rounded p-1.5 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200" title="Asignar a fecha" @click="emit('assign', item)"><CalendarClock :size="15" /></button>
+      <button class="rounded p-1.5 text-zinc-500 hover:bg-red-500/10 hover:text-red-300" title="Eliminar" @click="emit('delete', item.id)"><Trash2 :size="15" /></button>
+    </div>
+  </div>
+</template>
