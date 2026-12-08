@@ -45,7 +45,13 @@ async def send_daily_notification(session: Session, settings: Settings) -> bool:
             lines.append(f"⚠️ «{item.title}» caduca en {days} días.")
     message = "\n".join(lines) if lines else build_daily_message(session)
     day_key = datetime.now(timezone.utc).date()
-    already_sent = session.exec(select(NotificationLog).where(NotificationLog.sent_at >= datetime.combine(day_key, time.min, tzinfo=timezone.utc), NotificationLog.message == message)).first()
+    already_sent = session.exec(
+        select(NotificationLog).where(
+            NotificationLog.sent_at >= datetime.combine(day_key, time.min, tzinfo=timezone.utc),
+            NotificationLog.message == message,
+            NotificationLog.success.is_(True),
+        )
+    ).first()
     if already_sent:
         return already_sent.success
     success, error = await send_message(settings.telegram_allowed_chat_id, message)

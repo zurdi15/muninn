@@ -42,6 +42,9 @@ def create_application(settings: Settings) -> Application | None:
         if not _authorized(update, settings):
             return
         command_name = update.message.text.split()[0].lower() if update.message else ""
+        if command_name == "/start":
+            await update.message.reply_text("✅ Munnin conectado. Ya puedes enviarme ideas o usar /hoy, /puentes, /pendientes e /ideas.")
+            return
         with Session(engine) as session:
             if command_name == "/hoy":
                 text = build_daily_message(session)
@@ -67,7 +70,7 @@ def create_application(settings: Settings) -> Application | None:
             session.commit()
         await update.message.reply_text(f"✅ Guardado en Inbox: {update.message.text.strip()}")
 
-    application.add_handler(CommandHandler(["hoy", "pendientes", "ideas", "puentes"], command))
+    application.add_handler(CommandHandler(["start", "hoy", "pendientes", "ideas", "puentes"], command))
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, inbox))
     return application
 
