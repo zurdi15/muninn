@@ -80,7 +80,7 @@ Browser → Nginx (static Vue + /api reverse proxy) → FastAPI
 | Telegram | `python-telegram-bot` 21+ |
 | Frontend | Vue 3, TypeScript, Vite, Tailwind CSS |
 | Icons | Lucide Vue Next + raven rune mark |
-| Deployment | Docker Compose, Nginx |
+| Deployment | Single Docker image, Docker Compose, Nginx |
 
 ## Development
 
