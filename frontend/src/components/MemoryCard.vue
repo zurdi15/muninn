@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight, CalendarDays, Check, Clock3 } from 'lucide-vue-next'
-import type { RadarEvent } from '../lib/api'
-defineProps<{ event: RadarEvent }>()
+import type { MemoryEvent } from '../lib/api'
+defineProps<{ event: MemoryEvent }>()
 const formatDate = (date: string) => new Date(`${date}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })
 </script>
 <template>

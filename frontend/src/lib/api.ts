@@ -7,10 +7,10 @@ export interface Holiday {
   id: number; date: string; name: string; scope: string; is_local: boolean
   bridge_days: number; bridge_label?: string | null
 }
-export interface RadarEvent extends Holiday {
+export interface MemoryEvent extends Holiday {
   days_until: number; assigned_items: Item[]
 }
-export interface Dashboard { radar: RadarEvent[]; pending: Item[]; ideas: Item[]; events: Item[] }
+export interface Dashboard { memory: MemoryEvent[]; pending: Item[]; ideas: Item[]; events: Item[] }
 const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
   const res = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...init })
   if (!res.ok) throw new Error(await res.text())

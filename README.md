@@ -7,7 +7,7 @@
 <h1 align="center">Munnin</h1>
 
 <p align="center">
-  Un radar personal para recordar hoy lo que importa mañana.
+  Una memoria personal para recordar hoy lo que importa mañana.
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@ Munnin es una aplicación web self-hosted de planificación proactiva. Sincroniz
 
 ## Features
 
-- **Radar de seis meses** — festivos nacionales, autonómicos y locales de Madrid capital, con cuenta atrás y días libres consecutivos.
+- **Memoria de seis meses** — festivos nacionales, autonómicos y locales de Madrid capital, con cuenta atrás y días libres consecutivos.
 - **Detección de puentes** — identifica fines de semana largos y posibles puentes de cuatro días.
 - **Inbox sin fricción** — pendientes, bonos y regalos con fecha de caducidad opcional.
 - **Banco de ideas** — escapadas, restaurantes y planes para decidir más adelante.

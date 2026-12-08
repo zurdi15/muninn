@@ -19,15 +19,15 @@ def dashboard(session: Session = Depends(get_session)) -> dict:
         ).all()
     )
     serialized_items = [item.model_dump(mode="json") for item in items]
-    radar = []
+    memory = []
     for holiday in holidays:
         assigned = [item for item in items if item.holiday_id == holiday.id or item.due_date == holiday.date]
         payload = holiday.model_dump(mode="json")
         payload["days_until"] = (holiday.date - today).days
         payload["assigned_items"] = [item.model_dump(mode="json") for item in assigned]
-        radar.append(payload)
+        memory.append(payload)
     return {
-        "radar": radar,
+        "memory": memory,
         "pending": [item for item in serialized_items if item["kind"] == "pending"],
         "ideas": [item for item in serialized_items if item["kind"] == "idea"],
         "events": [item for item in serialized_items if item["kind"] == "event"],
