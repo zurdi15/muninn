@@ -15,7 +15,7 @@ def build_daily_message(session: Session, target: date | None = None) -> str:
         select(Item).where(Item.status != ItemStatus.done, Item.due_date == target).order_by(Item.priority.desc())
     ).all()
     holidays = session.exec(select(Holiday).where(Holiday.date == target)).all()
-    lines = [f"📅 Munnin · {target:%d/%m/%Y}"]
+    lines = [f"📅 Muninn · {target:%d/%m/%Y}"]
     if holidays:
         lines.append("🎉 Festivo: " + ", ".join(h.name for h in holidays))
     lines.append("✅ Tareas de hoy:" if items else "✅ No tienes tareas para hoy.")

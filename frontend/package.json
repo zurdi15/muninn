@@ -1,5 +1,5 @@
 {
-  "name": "munnin-frontend",
+  "name": "muninn-frontend",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.90.0",
-    "audhumla": "^0.7.0",
+    "audhumla": "^0.8.0",
     "vue": "^3.5.13"
   },
   "devDependencies": {

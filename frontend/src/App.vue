@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { CalendarDays, Inbox, Sparkles } from '@lucide/vue'
-import { AuAlert, AuButton, AuDialog, AuEmptyState, AuField, AuInput, AuSelect, AuTextarea, AuToaster, provideAudhumlaLocale, toast } from 'audhumla'
+import { AuAlert, AuButton, AuDialog, AuEmptyState, AuField, AuInput, AuSelect, AuTextarea, AuToaster, provideAudhumlaLocale, toast, useDocumentTitle } from 'audhumla'
 import { api, UnauthorizedError, type Item, type ItemType, type Dashboard, type Session } from './lib/api'
 import AppHeader from './components/AppHeader.vue'
 import DashboardSkeleton from './components/DashboardSkeleton.vue'
@@ -27,6 +27,7 @@ const session = ref<Session | null>(null)
 const signedOut = ref(false)
 const emptyForm = () => ({ title: '', kind: 'pending' as ItemType, description: '', expiration_date: '' })
 const form = ref(emptyForm())
+useDocumentTitle(() => (signedOut.value ? 'Login' : 'Home'), 'Muninn')
 
 const upcoming = computed(() => data.value?.memory.slice(0, 6) ?? [])
 const modalOpen = computed({
@@ -39,7 +40,7 @@ const load = async () => {
     data.value = await api.dashboard()
   } catch (e) {
     if (e instanceof UnauthorizedError) signedOut.value = true
-    else error.value = e instanceof Error ? e.message : 'No se pudo cargar Munnin'
+    else error.value = e instanceof Error ? e.message : 'No se pudo cargar Muninn'
   } finally {
     loading.value = false
   }
@@ -131,7 +132,7 @@ const testTelegram = async () => {
             <AuInput v-model="form.expiration_date" type="date" />
           </AuField>
         </div>
-        <AuButton type="submit" variant="primary" block>Guardar en Munnin</AuButton>
+        <AuButton type="submit" variant="primary" block>Guardar en Muninn</AuButton>
       </form>
     </AuDialog>
     <AuToaster />

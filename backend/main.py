@@ -66,7 +66,7 @@ if settings.auth_enabled:
     app.add_middleware(
         SessionMiddleware,
         secret_key=settings.session_secret,
-        session_cookie="munnin_session",
+        session_cookie="muninn_session",
         max_age=60 * 60 * 24 * 30,
         same_site="lax",
         https_only=settings.public_url.startswith("https://"),

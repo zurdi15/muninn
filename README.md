@@ -1,10 +1,10 @@
 <p align="center">
   <picture>
-    <img src="docs/assets/logo.png" width="128" alt="Munnin raven logo" />
+    <img src="docs/assets/logo.png" width="128" alt="Muninn raven logo" />
   </picture>
 </p>
 
-<h1 align="center">Munnin</h1>
+<h1 align="center">Muninn</h1>
 
 <p align="center">
   Una memoria personal para recordar hoy lo que importa mañana.
@@ -16,7 +16,7 @@
   <a href="docker-compose.yml"><img src="https://img.shields.io/badge/Docker-ready-2496ED" alt="Docker ready" /></a>
 </p>
 
-Munnin es una aplicación web self-hosted de planificación proactiva. Sincroniza los festivos de la Comunidad de Madrid, detecta puentes, organiza planes e ideas y te avisa con antelación a través de Telegram. El nombre viene de uno de los cuervos de Odín, asociado al pensamiento y la memoria.
+Muninn es una aplicación web self-hosted de planificación proactiva. Sincroniza los festivos de la Comunidad de Madrid, detecta puentes, organiza planes e ideas y te avisa con antelación a través de Telegram. El nombre viene de uno de los cuervos de Odín, asociado al pensamiento y la memoria.
 
 ## Features
 
@@ -52,7 +52,7 @@ Arranca la aplicación:
 docker compose up -d --build
 ```
 
-Abre [http://localhost:8080](http://localhost:8080). La base de datos SQLite persiste en el volumen Docker `munnin-data`.
+Abre [http://localhost:8080](http://localhost:8080). La base de datos SQLite persiste en el volumen Docker `muninn-data`.
 
 ## Telegram
 
@@ -106,4 +106,4 @@ The API syncs Nager.Date on startup and monthly, preserves manual Madrid holiday
 
 ## Data and privacy
 
-Munnin has no login or JWT layer by design. Run it behind a private network, VPN or reverse proxy with access control. The Telegram token belongs only in the ignored local `.env`; never commit it.
+Muninn supports single sign-on through any OpenID Connect provider (set the `OIDC_*` variables from `.env.example`). Without them it has no login, so run it only behind a private network or VPN. The Telegram token belongs only in the ignored local `.env`; never commit it.

@@ -1,5 +1,5 @@
 services:
-  munnin:
+  muninn:
     build:
       context: .
       dockerfile: Dockerfile
@@ -8,9 +8,9 @@ services:
       - DATABASE_URL=sqlite:////data/app.db
       - TZ=${TZ:-Europe/Madrid}
     volumes:
-      - munnin-data:/data
+      - muninn-data:/data
     ports:
       - "${PORT:-8080}:8080"
     restart: unless-stopped
 volumes:
-  munnin-data:
+  muninn-data:

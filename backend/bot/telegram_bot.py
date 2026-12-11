@@ -43,7 +43,7 @@ def create_application(settings: Settings) -> Application | None:
             return
         command_name = update.message.text.split()[0].lower() if update.message else ""
         if command_name == "/start":
-            await update.message.reply_text("✅ Munnin conectado. Ya puedes enviarme ideas o usar /hoy, /puentes, /pendientes e /ideas.")
+            await update.message.reply_text("✅ Muninn conectado. Ya puedes enviarme ideas o usar /hoy, /puentes, /pendientes e /ideas.")
             return
         with Session(engine) as session:
             if command_name == "/hoy":

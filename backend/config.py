@@ -5,8 +5,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "Munnin"
-    database_url: str = "sqlite:///./munnin.db"
+    app_name: str = "Muninn"
+    database_url: str = "sqlite:///./muninn.db"
     cors_origins: str = "http://localhost:3000,http://localhost:5173"
     holiday_country_code: str = "ES"
     holiday_region_code: str | None = None

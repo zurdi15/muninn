@@ -17,7 +17,7 @@ defineEmits<{
       <div class="flex min-w-0 items-center gap-2 sm:gap-3">
         <img src="/icon-192.png" alt="" class="size-9 shrink-0" />
         <div class="min-w-0">
-          <h1 class="font-display text-sm font-semibold text-ink-strong">Munnin</h1>
+          <h1 class="font-display text-sm font-semibold text-ink-strong">Muninn</h1>
           <p class="hidden text-2xs text-ink-faint sm:block">Tu memoria personal</p>
         </div>
       </div>
