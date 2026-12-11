@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { CalendarDays, Inbox, Sparkles } from '@lucide/vue'
-import { AuAlert, AuButton, AuDialog, AuEmptyState, AuField, AuInput, AuSelect, AuTextarea, AuToaster, provideAudhumlaLocale, toast, useDocumentTitle } from 'audhumla'
+import { AuAlert, AuButton, AuDialog, AuEmptyState, AuField, AuInput, AuSelect, AuSpinner, AuTextarea, AuToaster, provideAudhumlaLocale, toast, useDocumentTitle } from 'audhumla'
 import { api, UnauthorizedError, type Item, type ItemType, type Dashboard, type Session } from './lib/api'
 import AppHeader from './components/AppHeader.vue'
 import DashboardSkeleton from './components/DashboardSkeleton.vue'
@@ -25,9 +25,10 @@ const showModal = ref(false)
 const selected = ref<Item | null>(null)
 const session = ref<Session | null>(null)
 const signedOut = ref(false)
+const checkingSession = ref(true)
 const emptyForm = () => ({ title: '', kind: 'pending' as ItemType, description: '', expiration_date: '' })
 const form = ref(emptyForm())
-useDocumentTitle(() => (signedOut.value ? 'Login' : 'Home'), 'Muninn')
+useDocumentTitle(() => (checkingSession.value ? null : signedOut.value ? 'Login' : 'Home'), 'Muninn')
 
 const upcoming = computed(() => data.value?.memory.slice(0, 6) ?? [])
 const modalOpen = computed({
@@ -51,8 +52,9 @@ const start = async () => {
   } catch {
     session.value = null
   }
-  if (session.value?.enabled && !session.value.user) signedOut.value = true
-  else await load()
+  signedOut.value = !!session.value?.enabled && !session.value.user
+  checkingSession.value = false
+  if (!signedOut.value) await load()
 }
 onMounted(start)
 
@@ -83,7 +85,10 @@ const testTelegram = async () => {
 </script>
 
 <template>
-  <LoginScreen v-if="signedOut" />
+  <div v-if="checkingSession" class="grid min-h-dvh place-items-center text-accent">
+    <AuSpinner size="lg" />
+  </div>
+  <LoginScreen v-else-if="signedOut" />
   <div v-else class="min-h-dvh overflow-x-hidden">
     <AppHeader :can-logout="!!session?.user" @new-item="showModal = true" @test-telegram="testTelegram" @logout="logout" />
     <main class="mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-8">
