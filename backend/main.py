@@ -3,10 +3,12 @@ from datetime import date
 import logging
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import Session
+from starlette.middleware.sessions import SessionMiddleware
 
+from . import auth
 from .bot.telegram_bot import start_bot, stop_bot
 from .config import get_settings
 from .database import engine, init_db, seed_if_empty
@@ -51,7 +53,24 @@ async def lifespan(app: FastAPI):
     scheduler.shutdown(wait=False)
 
 
-app = FastAPI(title=settings.app_name, version="1.0.0", lifespan=lifespan)
+app = FastAPI(
+    title=settings.app_name,
+    version="1.0.0",
+    lifespan=lifespan,
+    docs_url=None if settings.auth_enabled else "/docs",
+    redoc_url=None if settings.auth_enabled else "/redoc",
+    openapi_url=None if settings.auth_enabled else "/openapi.json",
+)
+if settings.auth_enabled:
+    auth.register_provider(settings)
+    app.add_middleware(
+        SessionMiddleware,
+        secret_key=settings.session_secret,
+        session_cookie="munnin_session",
+        max_age=60 * 60 * 24 * 30,
+        same_site="lax",
+        https_only=settings.public_url.startswith("https://"),
+    )
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
@@ -59,10 +78,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.include_router(dashboard.router)
-app.include_router(items.router)
-app.include_router(holidays.router)
-app.include_router(notifications.router)
+app.include_router(auth.router)
+for module in (dashboard, items, holidays, notifications):
+    app.include_router(module.router, dependencies=[Depends(auth.require_user)])
 
 
 @app.get("/health")

@@ -1,30 +1,22 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
+import { AuCard, AuIcon, AuSectionHeading } from 'audhumla'
 
 defineProps<{
   icon: Component
   title: string
   count?: number
-  iconClass?: string
 }>()
 </script>
 
 <template>
-  <section class="card min-w-0 overflow-hidden">
-    <header class="section-header">
-      <div class="flex min-w-0 items-center gap-2">
-        <component :is="icon" :size="17" class="shrink-0" :class="iconClass ?? 'text-brand'" />
-        <h2 class="min-w-0 break-words text-sm font-medium text-zinc-200 sm:text-base">{{ title }}</h2>
-      </div>
-      <span v-if="count !== undefined" class="shrink-0 rounded-full bg-zinc-800 px-2 py-0.5 text-xs text-zinc-500">
-        {{ count }}
-      </span>
+  <AuCard padding="none" class="min-w-0">
+    <header class="flex min-w-0 items-center gap-2 border-b border-line px-4 py-3.5 sm:px-5">
+      <AuIcon :icon="icon" class="shrink-0 text-accent" />
+      <AuSectionHeading :title="title" :count="count" class="min-w-0 flex-1" />
     </header>
-    <div class="section-body">
+    <div class="min-w-0 px-4 sm:px-5">
       <slot />
-      <p v-if="$slots.empty" class="py-8 text-center text-sm text-zinc-600">
-        <slot name="empty" />
-      </p>
     </div>
-  </section>
+  </AuCard>
 </template>

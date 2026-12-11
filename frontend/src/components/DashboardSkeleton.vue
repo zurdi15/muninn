@@ -1,6 +1,10 @@
+<script setup lang="ts">
+import { AuSkeleton } from 'audhumla'
+</script>
+
 <template>
-  <div class="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,1fr)] lg:gap-6">
-    <div class="card h-[28rem] animate-pulse bg-zinc-900/50 sm:h-[37.5rem]"></div>
-    <div class="card h-[28rem] animate-pulse bg-zinc-900/50 sm:h-[37.5rem]"></div>
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-6" aria-busy="true">
+    <AuSkeleton class="h-96 rounded-card" />
+    <AuSkeleton class="h-96 rounded-card" />
   </div>
 </template>
