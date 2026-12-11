@@ -1,14 +1,22 @@
 <script setup lang="ts">
-import { LogOut, Plus, Send } from '@lucide/vue'
-import { AuButton, AuIconButton } from 'audhumla'
+import { computed } from 'vue'
+import { LogOut, Plus, Send, UserRound } from '@lucide/vue'
+import { AuAvatar, AuButton, AuMenu, type AuMenuEntry } from 'audhumla'
 
-defineProps<{ canLogout?: boolean }>()
+const props = defineProps<{ user?: string | null }>()
 
-defineEmits<{
+const emit = defineEmits<{
   newItem: []
   testTelegram: []
   logout: []
 }>()
+
+const entries = computed<AuMenuEntry[]>(() => [
+  { label: 'Probar Telegram', icon: Send, onSelect: () => emit('testTelegram') },
+  ...(props.user
+    ? ([{ type: 'separator' }, { label: 'Cerrar sesión', icon: LogOut, onSelect: () => emit('logout') }] satisfies AuMenuEntry[])
+    : []),
+])
 </script>
 
 <template>
@@ -23,9 +31,15 @@ defineEmits<{
       </div>
 
       <div class="flex shrink-0 items-center gap-2">
-        <AuIconButton :icon="Send" label="Probar Telegram" @click="$emit('testTelegram')" />
         <AuButton variant="primary" :icon="Plus" @click="$emit('newItem')">Nuevo</AuButton>
-        <AuIconButton v-if="canLogout" :icon="LogOut" label="Cerrar sesión" @click="$emit('logout')" />
+        <AuMenu :items="entries" :title="user ?? 'Menú'">
+          <template #trigger>
+            <button type="button" aria-label="Menú de usuario" class="cursor-pointer rounded-pill">
+              <AuAvatar v-if="user" :name="user" size="lg" />
+              <AuAvatar v-else name="Menú" size="lg"><UserRound class="size-4" /></AuAvatar>
+            </button>
+          </template>
+        </AuMenu>
       </div>
     </div>
   </header>

@@ -58,7 +58,15 @@ const start = async () => {
 }
 onMounted(start)
 
-const logout = async () => { await api.logout(); signedOut.value = true }
+const logout = async () => {
+  const { redirect } = await api.logout()
+  if (redirect) {
+    checkingSession.value = true
+    window.location.assign(redirect)
+  } else {
+    signedOut.value = true
+  }
+}
 const closeModal = () => { showModal.value = false; selected.value = null }
 const submit = async () => {
   if (!form.value.title.trim()) return
@@ -90,7 +98,7 @@ const testTelegram = async () => {
   </div>
   <LoginScreen v-else-if="signedOut" />
   <div v-else class="min-h-dvh overflow-x-hidden">
-    <AppHeader :can-logout="!!session?.user" @new-item="showModal = true" @test-telegram="testTelegram" @logout="logout" />
+    <AppHeader :user="session?.user" @new-item="showModal = true" @test-telegram="testTelegram" @logout="logout" />
     <main class="mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-8">
       <AuAlert v-if="error" tone="danger" class="mb-5">{{ error }}</AuAlert>
       <DashboardSkeleton v-if="loading" />

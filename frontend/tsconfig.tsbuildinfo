@@ -1,0 +1,1 @@
+{"root":["./src/main.ts","./src/lib/api.ts","./src/App.vue","./src/components/AppHeader.vue","./src/components/DashboardSkeleton.vue","./src/components/ItemCard.vue","./src/components/LoginScreen.vue","./src/components/MemoryCard.vue","./src/components/SectionCard.vue"],"version":"5.9.3"}

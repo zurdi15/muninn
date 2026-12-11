@@ -51,6 +51,7 @@ All settings are environment variables, read from `.env`.
 | `OIDC_CLIENT_SECRET` | — | Client secret |
 | `SESSION_SECRET` | — | Random string that signs the session cookie (`openssl rand -hex 32`) |
 | `PUBLIC_URL` | — | External URL of the app; the redirect URI is `<PUBLIC_URL>/api/auth/callback` |
+| `OIDC_LOGOUT_URL` | — | Where signing out goes, to end the provider session too (Authelia: `https://<authelia>/logout?rd=<PUBLIC_URL>`) |
 
 ### Data
 

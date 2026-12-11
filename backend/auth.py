@@ -64,6 +64,7 @@ async def callback(request: Request):
 
 
 @router.post("/logout")
-def logout(request: Request) -> dict[str, bool]:
+def logout(request: Request) -> dict[str, str | None]:
+    """End the local session and say where to go to end the provider's."""
     request.session.clear()
-    return {"ok": True}
+    return {"redirect": get_settings().oidc_logout_url or None}

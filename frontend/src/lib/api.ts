@@ -21,7 +21,7 @@ const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
 }
 export const api = {
   session: () => request<Session>('/api/auth/me'),
-  logout: () => request<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
+  logout: () => request<{ redirect: string | null }>('/api/auth/logout', { method: 'POST' }),
   dashboard: () => request<Dashboard>('/api/dashboard'),
   items: () => request<Item[]>('/api/items'),
   createItem: (data: Partial<Item>) => request<Item>('/api/items', { method: 'POST', body: JSON.stringify(data) }),

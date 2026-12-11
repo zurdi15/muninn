@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     oidc_client_secret: str | None = None
     session_secret: str | None = None
     public_url: str | None = None
+    # where logging out sends the browser to end the provider's session too
+    oidc_logout_url: str | None = None
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
