@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/zurdi15/muninn/tags"><img src="https://img.shields.io/github/v/tag/zurdi15/muninn?sort=semver&amp;label=release&amp;color=orange" alt="Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/zurdi15/muninn" alt="License" /></a>
 </p>
 
 Muninn is a self-hosted planner that remembers for you: it syncs the public holidays of Madrid, spots long weekends, keeps your pending things and ideas, and warns you ahead of time over Telegram. The name comes from one of Odin's ravens, the one that stands for memory. The interface is in Spanish. It ships as a single Docker image (FastAPI + SQLite + a Vue SPA behind Nginx).
@@ -88,3 +89,7 @@ Dockerfile  multi-stage: frontend build → python runtime with nginx
 ```
 
 Frontend tests: `cd frontend && npm test` (`npm run build` includes the token guards).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
