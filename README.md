@@ -26,6 +26,19 @@ Muninn is a self-hosted planner that remembers for you: it syncs the public holi
 - **Automatic holiday sync** — from Nager.Date on startup and monthly; manual edits are kept.
 - **Single sign-on** — optional login through any OpenID Connect provider.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Memory: holidays and long weekends six months ahead, pending things and ideas" width="100%" />
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/mobile-home.png" alt="Memory on a phone" width="240" /><br /><sub>Memory</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-new.png" alt="Adding something to remember" width="240" /><br /><sub>Add something</sub></td>
+  </tr>
+</table>
+
 ## Quick start
 
 ```bash
