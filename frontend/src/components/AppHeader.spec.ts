@@ -29,11 +29,11 @@ describe('AppHeader', () => {
     expect(wrapper.emitted('newItem')).toHaveLength(1)
   })
 
-  it('offers the Telegram test in the user menu', async () => {
+  it('offers the notification test in the user menu', async () => {
     const { wrapper, entry } = await openMenu('ana')
-    entry('Probar Telegram')!.click()
+    entry('Probar aviso')!.click()
 
-    expect(wrapper.emitted('testTelegram')).toHaveLength(1)
+    expect(wrapper.emitted('testNotification')).toHaveLength(1)
     wrapper.unmount()
   })
 

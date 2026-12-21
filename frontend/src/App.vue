@@ -83,11 +83,11 @@ const assignTo = async (date: string) => {
   closeModal()
   await load()
 }
-const testTelegram = async () => {
+const testNotification = async () => {
   try {
     toast((await api.testNotification()).message)
   } catch {
-    toast.danger('No se pudo contactar con Telegram')
+    toast.danger('No se pudo enviar el aviso')
   }
 }
 </script>
@@ -98,7 +98,7 @@ const testTelegram = async () => {
   </div>
   <LoginScreen v-else-if="signedOut" />
   <div v-else class="min-h-dvh overflow-x-hidden">
-    <AppHeader :user="session?.user" @new-item="showModal = true" @test-telegram="testTelegram" @logout="logout" />
+    <AppHeader :user="session?.user" @new-item="showModal = true" @test-notification="testNotification" @logout="logout" />
     <main class="mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-8">
       <AuAlert v-if="error" tone="danger" class="mb-5">{{ error }}</AuAlert>
       <DashboardSkeleton v-if="loading" />

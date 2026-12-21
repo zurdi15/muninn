@@ -13,12 +13,14 @@ router = APIRouter(prefix="/notifications", tags=["notifications"])
 async def test_notification(
     settings: Settings = Depends(get_settings), session: Session = Depends(get_session)
 ) -> dict[str, bool | str]:
-    sent = await send_daily_notification(session, settings)
+    if not settings.notify_enabled:
+        return {"sent": False, "message": "Los avisos no están configurados: faltan BIFROST_URL y BIFROST_NOTIFY_TOKEN."}
+    sent = await send_daily_notification(session, settings, force=True)
     latest = session.exec(select(NotificationLog).order_by(NotificationLog.sent_at.desc())).first()
     if sent:
-        message = "Alerta enviada a Telegram."
+        message = "Aviso enviado a Bifrost."
     elif latest and latest.error:
-        message = f"Telegram rechazó el envío: {latest.error}"
+        message = f"Bifrost rechazó el aviso: {latest.error}"
     else:
-        message = "Telegram no está configurado o el bot aún no está disponible."
+        message = "No se pudo enviar el aviso."
     return {"sent": sent, "message": message}

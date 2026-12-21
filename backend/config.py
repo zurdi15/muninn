@@ -10,8 +10,9 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000,http://localhost:5173"
     holiday_country_code: str = "ES"
     holiday_region_code: str | None = None
-    telegram_bot_token: str | None = None
-    telegram_allowed_chat_id: int | None = None
+    # Notifications go to a Bifrost hub with a producer token; empty = no notifications
+    bifrost_url: str | None = None
+    bifrost_notify_token: str | None = None
     notification_hour: str = "09:30"
     timezone: str = "Europe/Madrid"
     oidc_issuer: str | None = None
@@ -33,6 +34,10 @@ class Settings(BaseSettings):
             if missing:
                 raise ValueError(f"OIDC_ISSUER is set but these are missing: {', '.join(missing)}")
         return self
+
+    @property
+    def notify_enabled(self) -> bool:
+        return bool(self.bifrost_url and self.bifrost_notify_token)
 
     @property
     def auth_enabled(self) -> bool:

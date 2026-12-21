@@ -13,7 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/zurdi15/muninn" alt="License" /></a>
 </p>
 
-Muninn is a self-hosted planner that remembers for you: it syncs the public holidays of Madrid, spots long weekends, keeps your pending things and ideas, and warns you ahead of time over Telegram. The name comes from one of Odin's ravens, the one that stands for memory. The interface is in Spanish. It ships as a single Docker image (FastAPI + SQLite + a Vue SPA behind Nginx).
+Muninn is a self-hosted planner that remembers for you: it syncs the public holidays of Madrid, spots long weekends, keeps your pending things and ideas, and warns you ahead of time through a [Bifrost](https://github.com/zurdi15/bifrost) hub, on your phone. The name comes from one of Odin's ravens, the one that stands for memory. The interface is in Spanish. It ships as a single Docker image (FastAPI + SQLite + a Vue SPA behind Nginx).
 
 ## Features
 
@@ -22,8 +22,7 @@ Muninn is a self-hosted planner that remembers for you: it syncs the public holi
 - **Frictionless inbox** — to-dos, vouchers and gifts, with an optional expiry date.
 - **Idea bank** — getaways, restaurants and plans to decide on later.
 - **Key dates** — birthdays, anniversaries, appointments and other fixed milestones.
-- **Proactive alerts** — at 60, 45, 30, 15 and 7 days, matched against pending plans.
-- **Two-way Telegram** — send the bot plain text to save an idea, or use `/puentes`, `/pendientes`, `/ideas` and `/hoy`.
+- **Proactive alerts** — at 60, 45, 30, 15 and 7 days, matched against pending plans; a daily summary on days with holidays or tasks, and nothing on quiet days.
 - **Automatic holiday sync** — from Nager.Date on startup and monthly; manual edits are kept.
 - **Single sign-on** — optional login through any OpenID Connect provider.
 
@@ -45,8 +44,8 @@ All settings are environment variables, read from `.env`.
 | `PORT` | `8080` | Port published by the compose file |
 | `TZ` | `Europe/Madrid` | Time zone |
 | `NOTIFICATION_HOUR` | `09:30` | When the daily alerts are sent |
-| `TELEGRAM_BOT_TOKEN` | — | Token from `@BotFather`; leave empty to disable the bot |
-| `TELEGRAM_ALLOWED_CHAT_ID` | — | The only chat the bot answers to |
+| `BIFROST_URL` | — | Address of the Bifrost hub that delivers the notifications; leave empty to disable them |
+| `BIFROST_NOTIFY_TOKEN` | — | A producer token (`bfp_…`) from that hub |
 | `OIDC_ISSUER` | — | OpenID Connect issuer URL; leave empty to disable login |
 | `OIDC_CLIENT_ID` | — | Client id registered in the provider |
 | `OIDC_CLIENT_SECRET` | — | Client secret |
@@ -62,14 +61,19 @@ The SQLite database lives in the `muninn-data` volume, mounted at `/data`. Stop 
 
 Sign-in is optional and goes through OpenID Connect (the `OIDC_*` variables). Without it Muninn **has no login**, so run it only on a private network or VPN.
 
-## Telegram
+## Notifications
 
-1. Create the bot with `@BotFather` and put the token in `.env`.
-2. Open the bot from your account and send `/start`: Telegram does not let a bot start a conversation.
-3. Get your id from `@userinfobot` and set it as `TELEGRAM_ALLOWED_CHAT_ID`.
-4. Restart with `docker compose up -d`.
+Muninn hands its notifications to a [Bifrost](https://github.com/zurdi15/bifrost) hub
+(`POST /api/v1/notify`): they land in its inbox and, through its alert rules, on the phones
+running the Bifrost app. Deadline alerts are `warn`, the daily summary is `info`.
 
-The **Probar Telegram** button shows the exact reason when Telegram rejects a message.
+1. Create a producer token in the hub: *Settings → Access → Tokens → Producer*, or
+   `docker exec bifrost-hub python -m app.cli token create --kind producer --name muninn`.
+2. Set `BIFROST_URL` and `BIFROST_NOTIFY_TOKEN` and restart.
+3. Make sure a hub rule pushes `notify.external` at the severity you want.
+
+The **Probar aviso** entry in the user menu sends today's summary and shows the exact reason
+when the hub refuses it.
 
 ## Development
 
@@ -82,7 +86,7 @@ cd frontend && npm install && npm run dev      # frontend
 ```
 
 ```
-backend/    FastAPI · SQLModel · SQLite · APScheduler · python-telegram-bot
+backend/    FastAPI · SQLModel · SQLite · APScheduler · httpx
 frontend/   Vue 3 · Vite · TypeScript · Tailwind 4 · [Audhumla](https://github.com/zurdi15/audhumla) (muninn theme)
 nginx/      serves the SPA and proxies /api
 Dockerfile  multi-stage: frontend build → python runtime with nginx

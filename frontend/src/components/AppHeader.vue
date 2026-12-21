@@ -7,12 +7,12 @@ const props = defineProps<{ user?: string | null }>()
 
 const emit = defineEmits<{
   newItem: []
-  testTelegram: []
+  testNotification: []
   logout: []
 }>()
 
 const entries = computed<AuMenuEntry[]>(() => [
-  { label: 'Probar Telegram', icon: Send, onSelect: () => emit('testTelegram') },
+  { label: 'Probar aviso', icon: Send, onSelect: () => emit('testNotification') },
   ...(props.user
     ? ([{ type: 'separator' }, { label: 'Cerrar sesión', icon: LogOut, onSelect: () => emit('logout') }] satisfies AuMenuEntry[])
     : []),

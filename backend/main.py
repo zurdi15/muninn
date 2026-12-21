@@ -9,7 +9,6 @@ from sqlmodel import Session
 from starlette.middleware.sessions import SessionMiddleware
 
 from . import auth
-from .bot.telegram_bot import start_bot, stop_bot
 from .config import get_settings
 from .database import engine, init_db, seed_if_empty
 from .routers import dashboard, holidays, items, notifications
@@ -47,9 +46,7 @@ async def lifespan(app: FastAPI):
         replace_existing=True,
     )
     scheduler.start()
-    await start_bot(settings)
     yield
-    await stop_bot()
     scheduler.shutdown(wait=False)
 
 
