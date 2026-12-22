@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { LogOut, Plus, Send, UserRound } from '@lucide/vue'
-import { AuAvatar, AuButton, AuMenu, AuPageHeader, type AuMenuEntry } from 'audhumla'
+import { AuAccountMenu, AuAvatar, AuButton, AuPageHeader, type AuMenuEntry } from 'audhumla'
 
 const props = defineProps<{ user?: string | null }>()
 
@@ -27,14 +27,11 @@ const entries = computed<AuMenuEntry[]>(() => [
     <template #actions>
       <div class="flex items-center gap-2">
         <AuButton variant="primary" :icon="Plus" @click="$emit('newItem')">Nuevo</AuButton>
-        <AuMenu :items="entries" :title="user ?? 'Menú'">
-          <template #trigger>
-            <button type="button" aria-label="Menú de usuario" class="cursor-pointer rounded-pill">
-              <AuAvatar v-if="user" :name="user" size="lg" />
-              <AuAvatar v-else name="Menú" size="lg"><UserRound class="size-4" /></AuAvatar>
-            </button>
+        <AuAccountMenu :name="user ?? 'Menú'" :items="entries" label="Menú de usuario">
+          <template v-if="!user" #avatar>
+            <AuAvatar name="Menú" size="lg"><UserRound class="size-4" /></AuAvatar>
           </template>
-        </AuMenu>
+        </AuAccountMenu>
       </div>
     </template>
   </AuPageHeader>
