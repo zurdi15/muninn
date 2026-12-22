@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.90.0",
-    "audhumla": "^0.28.0",
+    "audhumla": "^0.40.0",
     "vue": "^3.5.13"
   },
   "devDependencies": {

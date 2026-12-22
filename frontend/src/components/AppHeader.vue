@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { LogOut, Plus, Send, UserRound } from '@lucide/vue'
-import { AuAvatar, AuButton, AuMenu, type AuMenuEntry } from 'audhumla'
+import { AuAvatar, AuButton, AuMenu, AuPageHeader, type AuMenuEntry } from 'audhumla'
 
 const props = defineProps<{ user?: string | null }>()
 
@@ -20,17 +20,12 @@ const entries = computed<AuMenuEntry[]>(() => [
 </script>
 
 <template>
-  <header class="sticky top-0 z-sticky border-b border-line bg-canvas/90 backdrop-blur">
-    <div class="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 py-2.5 sm:px-6">
-      <div class="flex min-w-0 items-center gap-2 sm:gap-3">
-        <img src="/icon-192.png" alt="" class="size-9 shrink-0" />
-        <div class="min-w-0">
-          <h1 class="font-display text-sm font-semibold text-ink-strong">Muninn</h1>
-          <p class="hidden text-2xs text-ink-faint sm:block">Tu memoria personal</p>
-        </div>
-      </div>
-
-      <div class="flex shrink-0 items-center gap-2">
+  <AuPageHeader title="Muninn" caption="Tu memoria personal" inner-class="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-6">
+    <template #leading>
+      <img src="/icon-192.png" alt="" class="size-9 shrink-0" />
+    </template>
+    <template #actions>
+      <div class="flex items-center gap-2">
         <AuButton variant="primary" :icon="Plus" @click="$emit('newItem')">Nuevo</AuButton>
         <AuMenu :items="entries" :title="user ?? 'Menú'">
           <template #trigger>
@@ -41,6 +36,6 @@ const entries = computed<AuMenuEntry[]>(() => [
           </template>
         </AuMenu>
       </div>
-    </div>
-  </header>
+    </template>
+  </AuPageHeader>
 </template>
